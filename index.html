@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Gear Store — Інтернет-магазин ігрової периферії</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__inner">
+            <div>
+                <h1>PC GEAR <span>STORE</span></h1>
+                <p>Ігрова периферія та аксесуари для ПК</p>
+            </div>
+            <div class="header__badge">
+                У кошику: <strong id="header-count">0</strong> шт.
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Стовпчик: КАРТОЧКИ ТОВАРІВ -->
+        <section class="products-column">
+            <div class="catalog-top">
+                <h2>Каталог товарів</h2>
+                <input type="text" id="search-input" class="search-input" placeholder="Пошук товару...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all" type="button">Усі товари</button>
+                <button class="filter-btn" data-filter="mouse" type="button">Мишки</button>
+                <button class="filter-btn" data-filter="keyboard" type="button">Клавіатури</button>
+                <button class="filter-btn" data-filter="headset" type="button">Гарнітури</button>
+                <button class="filter-btn" data-filter="pad" type="button">Аксесуари</button>
+            </div>
+
+            <div class="products-grid">
+
+                <!-- Товар 1 -->
+                <div class="card" data-id="01" data-category="mouse">
+                    <span class="badge badge--hit">Хіт продажів</span>
+                    <div class="card__img">
+                        <img src="mouse.jpg" alt="Ігрова мишка HATOR Stellar">
+                    </div>
+                    <h3 class="card__title">Ігрова мишка HATOR Stellar</h3>
+                    <p class="card__desc">Ультралегкий корпус, сенсор PixArt, 16000 DPI</p>
+                    <div class="details-wrapper">
+                        <div class="items counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price-box">
+                            <span class="old-price">1 499 грн</span>
+                            <div class="price">1 299 грн</div>
+                        </div>
+                    </div>
+                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
+                </div>
+
+                <!-- Товар 2 -->
+                <div class="card" data-id="02" data-category="keyboard">
+                    <span class="badge badge--sale">-15%</span>
+                    <div class="card__img">
+                        <img src="keyboard.jpg" alt="Клавіатура Mech Pro TKL">
+                    </div>
+                    <h3 class="card__title">Клавіатура Mech Pro TKL</h3>
+                    <p class="card__desc">Механічна, лінійні свічі, налаштування RGB</p>
+                    <div class="details-wrapper">
+                        <div class="items counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price-box">
+                            <span class="old-price">2 890 грн</span>
+                            <div class="price">2 450 грн</div>
+                        </div>
+                    </div>
+                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
+                </div>
+
+                <!-- Товар 3 -->
+                <div class="card" data-id="03" data-category="headset">
+                    <span class="badge badge--new">Новинка</span>
+                    <div class="card__img">
+                        <img src="headset.jpg" alt="Гарнітура HyperSound 7.1">
+                    </div>
+                    <h3 class="card__title">Гарнітура HyperSound 7.1</h3>
+                    <p class="card__desc">Об'ємний звук 7.1, знімний мікрофон із шумозаглушенням</p>
+                    <div class="details-wrapper">
+                        <div class="items counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price">1 890 грн</div>
+                        </div>
+                    </div>
+                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
+                </div>
+
+                <!-- Товар 4 -->
+                <div class="card" data-id="04" data-category="pad">
+                    <div class="card__img">
+                        <img src="mousepad.jpg" alt="Килимок Control XL">
+                    </div>
+                    <h3 class="card__title">Килимок Control XL</h3>
+                    <p class="card__desc">Формат XL, точна фіксація на столі, прошиті краї</p>
+                    <div class="details-wrapper">
+                        <div class="items counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price">499 грн</div>
+                        </div>
+                    </div>
+                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Стовпчик: КОШИК -->
+        <aside class="cart-column">
+            <div class="cart-box">
+                <h2>Кошик</h2>
+
+                <div class="delivery-info">
+                    <div id="delivery-text">До безкоштовної доставки: <strong>3 000 грн</strong></div>
+                    <div class="delivery-progress">
+                        <div class="delivery-progress__bar" id="delivery-bar"></div>
+                    </div>
+                </div>
+
+                <div class="cart-empty" data-cart-empty>Кошик порожній</div>
+                <div class="cart-wrapper"></div>
+
+                <div class="cart-total">
+                    <span>До сплати:</span>
+                    <strong class="total-price">0 грн</strong>
+                </div>
+
+                <!-- Форма швидкого замовлення -->
+                <div class="checkout-block hidden" id="checkout-block">
+                    <input type="text" id="client-name" class="checkout-input" placeholder="Ваше ім'я">
+                    <input type="tel" id="client-phone" class="checkout-input" placeholder="+38 (0__) ___-__-__">
+                    <button type="button" id="order-btn" class="btn-order">Оформити замовлення</button>
+                </div>
+
+                <div class="order-success hidden" id="order-success"></div>
+            </div>
+        </aside>
+    </main>
+
+    <div class="toast" id="toast">Товар додано до кошика</div>
+
+    <footer class="footer">
+        <p>Виконав: Царенко Андрій, група 35</p>
+    </footer>
+
+    <script src="counter.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>
