@@ -28,7 +28,14 @@
         <section class="products-column">
             <div class="catalog-top">
                 <h2>Каталог товарів</h2>
-                <input type="text" id="search-input" class="search-input" placeholder="Пошук товару...">
+                <div class="controls-group">
+                    <input type="text" id="search-input" class="search-input" placeholder="Пошук товару...">
+                    <select id="sort-select" class="sort-select">
+                        <option value="default">За замовчуванням</option>
+                        <option value="asc">Від дешевших до дорожчих</option>
+                        <option value="desc">Від дорожчих до дешевших</option>
+                    </select>
+                </div>
             </div>
 
             <div class="filters">
@@ -39,15 +46,15 @@
                 <button class="filter-btn" data-filter="pad" type="button">Аксесуари</button>
             </div>
 
-            <div class="products-grid">
+            <div class="products-grid" id="products-grid">
 
                 <!-- Товар 1 -->
-                <div class="card" data-id="01" data-category="mouse">
+                <div class="card" data-id="01" data-category="mouse" data-order="1">
                     <span class="badge badge--hit">Хіт продажів</span>
-                    <div class="card__img">
-                        <img src="mouse.jpg" alt="Ігрова мишка HATOR Stellar">
+                    <div class="card__img" data-modal-open>
+                        <img class="product-img" src="mouse.jpg" alt="Ігрова мишка HATOR Stellar">
                     </div>
-                    <h3 class="card__title">Ігрова мишка HATOR Stellar</h3>
+                    <h3 class="card__title" data-modal-open>Ігрова мишка HATOR Stellar</h3>
                     <p class="card__desc">Ультралегкий корпус, сенсор PixArt, 16000 DPI</p>
                     <div class="details-wrapper">
                         <div class="items counter-wrapper">
@@ -64,12 +71,12 @@
                 </div>
 
                 <!-- Товар 2 -->
-                <div class="card" data-id="02" data-category="keyboard">
+                <div class="card" data-id="02" data-category="keyboard" data-order="2">
                     <span class="badge badge--sale">-15%</span>
-                    <div class="card__img">
-                        <img src="keyboard.jpg" alt="Клавіатура Mech Pro TKL">
+                    <div class="card__img" data-modal-open>
+                        <img class="product-img" src="keyboard.jpg" alt="Клавіатура Mech Pro TKL">
                     </div>
-                    <h3 class="card__title">Клавіатура Mech Pro TKL</h3>
+                    <h3 class="card__title" data-modal-open>Клавіатура Mech Pro TKL</h3>
                     <p class="card__desc">Механічна, лінійні свічі, налаштування RGB</p>
                     <div class="details-wrapper">
                         <div class="items counter-wrapper">
@@ -86,12 +93,12 @@
                 </div>
 
                 <!-- Товар 3 -->
-                <div class="card" data-id="03" data-category="headset">
+                <div class="card" data-id="03" data-category="headset" data-order="3">
                     <span class="badge badge--new">Новинка</span>
-                    <div class="card__img">
-                        <img src="headset.jpg" alt="Гарнітура HyperSound 7.1">
+                    <div class="card__img" data-modal-open>
+                        <img class="product-img" src="headset.jpg" alt="Гарнітура HyperSound 7.1">
                     </div>
-                    <h3 class="card__title">Гарнітура HyperSound 7.1</h3>
+                    <h3 class="card__title" data-modal-open>Гарнітура HyperSound 7.1</h3>
                     <p class="card__desc">Об'ємний звук 7.1, знімний мікрофон із шумозаглушенням</p>
                     <div class="details-wrapper">
                         <div class="items counter-wrapper">
@@ -107,11 +114,11 @@
                 </div>
 
                 <!-- Товар 4 -->
-                <div class="card" data-id="04" data-category="pad">
-                    <div class="card__img">
-                        <img src="mousepad.jpg" alt="Килимок Control XL">
+                <div class="card" data-id="04" data-category="pad" data-order="4">
+                    <div class="card__img" data-modal-open>
+                        <img class="product-img" src="mousepad.jpg" alt="Килимок Control XL">
                     </div>
-                    <h3 class="card__title">Килимок Control XL</h3>
+                    <h3 class="card__title" data-modal-open>Килимок Control XL</h3>
                     <p class="card__desc">Формат XL, точна фіксація на столі, прошиті краї</p>
                     <div class="details-wrapper">
                         <div class="items counter-wrapper">
@@ -132,7 +139,10 @@
         <!-- Стовпчик: КОШИК -->
         <aside class="cart-column">
             <div class="cart-box">
-                <h2>Кошик</h2>
+                <div class="cart-header">
+                    <h2>Кошик</h2>
+                    <button type="button" id="clear-cart-btn" class="btn-clear hidden">Очистити</button>
+                </div>
 
                 <div class="delivery-info">
                     <div id="delivery-text">До безкоштовної доставки: <strong>3 000 грн</strong></div>
@@ -143,6 +153,20 @@
 
                 <div class="cart-empty" data-cart-empty>Кошик порожній</div>
                 <div class="cart-wrapper"></div>
+
+                <!-- Блок промокоду -->
+                <div class="promo-box hidden" id="promo-box">
+                    <div class="promo-row">
+                        <input type="text" id="promo-input" class="promo-input" placeholder="Промокод (GEAR10)">
+                        <button type="button" id="promo-btn" class="promo-btn">ОК</button>
+                    </div>
+                    <div class="promo-status hidden" id="promo-status"></div>
+                </div>
+
+                <div class="discount-row hidden" id="discount-row">
+                    <span>Знижка за промокодом:</span>
+                    <strong id="discount-amount">-0 грн</strong>
+                </div>
 
                 <div class="cart-total">
                     <span>До сплати:</span>
@@ -160,6 +184,27 @@
             </div>
         </aside>
     </main>
+
+    <!-- Модальне вікно характеристик -->
+    <div class="modal-overlay hidden" id="product-modal">
+        <div class="modal-window">
+            <button type="button" class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img id="modal-img-src" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-desc" class="modal-desc"></p>
+                    <ul id="modal-specs" class="modal-specs"></ul>
+                    <div class="modal-bottom">
+                        <strong id="modal-price" class="price"></strong>
+                        <button type="button" id="modal-add-btn" class="btn-cart modal-btn">+ у кошик</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="toast" id="toast">Товар додано до кошика</div>
 
