@@ -3,189 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Gear Store — Інтернет-магазин ігрової периферії</title>
+    <title>PC GEAR — Магазин ігрової периферії</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header">
-        <div class="header__inner">
-            <div>
-                <h1>PC GEAR <span>STORE</span></h1>
-                <p>Ігрова периферія та аксесуари для ПК</p>
+    <header class="cropp-header">
+        <div class="cropp-header__top">
+            <div class="header-left">
+                <div class="lang-switcher" id="lang-switcher">
+                    <span class="flag-badge" id="flag-badge" data-code="ua"></span>
+                    <button type="button" class="lang-btn active" data-lang="ua">UA</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" class="lang-btn" data-lang="de">DE</button>
+                </div>
             </div>
-            <div class="header__badge">
-                У кошику: <strong id="header-count">0</strong> шт.
+
+            <a href="#" class="cropp-logo" data-nav-tab="catalog" data-cat="all">PC GEAR</a>
+
+            <div class="header-right">
+                <div class="cropp-search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" data-i18n-placeholder="search_placeholder" placeholder="Шукати">
+                </div>
+
+                <button type="button" class="header-action-item" id="header-account-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span data-i18n="header_account">Акаунт</span>
+                </button>
+
+                <button type="button" class="header-action-item" id="header-wishlist-btn">
+                    <div class="icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span class="action-badge hidden" id="wishlist-count">0</span>
+                    </div>
+                    <span data-i18n="header_wishlist">Обране</span>
+                </button>
+
+                <button type="button" class="header-action-item" id="header-cart-btn">
+                    <div class="icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="action-badge" id="header-count">0</span>
+                    </div>
+                    <span data-i18n="header_cart">Кошик</span>
+                </button>
             </div>
         </div>
+
+        <nav class="cropp-nav">
+            <button type="button" class="nav-link active" data-nav-tab="catalog" data-cat="all" data-i18n="nav_catalog">КАТАЛОГ</button>
+            <button type="button" class="nav-link" data-nav-tab="catalog" data-cat="mouse" data-i18n="nav_mice">МИШКИ</button>
+            <button type="button" class="nav-link" data-nav-tab="catalog" data-cat="keyboard" data-i18n="nav_keyboards">КЛАВІАТУРИ</button>
+            <button type="button" class="nav-link" data-nav-tab="catalog" data-cat="headset" data-i18n="nav_headsets">ГАРНІТУРИ</button>
+            <button type="button" class="nav-link" data-nav-tab="catalog" data-cat="pad" data-i18n="nav_accessories">АКСЕСУАРИ</button>
+            <button type="button" class="nav-link" data-nav-tab="about" data-i18n="nav_about">ПРО НАС</button>
+            <button type="button" class="nav-link" data-nav-tab="support" data-i18n="nav_support">ПІДТРИМКА</button>
+            <button type="button" class="nav-link" data-nav-tab="software" data-i18n="nav_software">СОФТ</button>
+        </nav>
     </header>
 
-    <main class="container">
-        <!-- Стовпчик: КАРТОЧКИ ТОВАРІВ -->
-        <section class="products-column">
-            <div class="catalog-top">
-                <h2>Каталог товарів</h2>
-                <div class="controls-group">
-                    <input type="text" id="search-input" class="search-input" placeholder="Пошук товару...">
-                    <select id="sort-select" class="sort-select">
-                        <option value="default">За замовчуванням</option>
-                        <option value="asc">Від дешевших до дорожчих</option>
-                        <option value="desc">Від дорожчих до дешевших</option>
+    <!-- CATALOG PAGE (CROPP SIDEBAR + 4-COLUMN GRID) -->
+    <div class="tab-section" id="tab-catalog">
+        <div class="cropp-catalog-layout">
+            <aside class="cropp-sidebar">
+                <div class="sidebar-group">
+                    <div class="sidebar-heading" data-i18n="side_peripherals">ПЕРИФЕРІЯ</div>
+                    <ul class="sidebar-list">
+                        <li><button type="button" class="sidebar-link active" data-filter="all" data-i18n="side_all">Побачити все</button></li>
+                        <li><button type="button" class="sidebar-link" data-filter="mouse" data-i18n="side_mice">Мишки</button></li>
+                        <li><button type="button" class="sidebar-link" data-filter="keyboard" data-i18n="side_keyboards">Клавіатури</button></li>
+                        <li><button type="button" class="sidebar-link" data-filter="headset" data-i18n="side_headsets">Гарнітури</button></li>
+                        <li><button type="button" class="sidebar-link sidebar-link--sale" data-filter="sale" data-i18n="side_sale">Розпродаж</button></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-group">
+                    <button type="button" class="sidebar-heading-btn" data-filter="pad" data-i18n="side_acc">АКСЕСУАРИ</button>
+                </div>
+
+                <div class="sidebar-group">
+                    <button type="button" class="sidebar-heading-btn" data-filter="hit" data-i18n="side_inspired">GET INSPIRED</button>
+                </div>
+            </aside>
+
+            <main class="cropp-main">
+                <div class="catalog-toolbar">
+                    <div class="catalog-breadcrumb">
+                        <span id="active-category-label" data-i18n="side_all">Побачити все</span>
+                        <span class="items-qty" id="catalog-count">30</span>
+                    </div>
+
+                    <select id="sort-select" class="cropp-sort">
+                        <option value="default" data-i18n="sort_default">Сортувати: за замовчуванням</option>
+                        <option value="asc" data-i18n="sort_asc">Ціна: від нижчої до вищої</option>
+                        <option value="desc" data-i18n="sort_desc">Ціна: від вищої до нижчої</option>
                     </select>
                 </div>
+
+                <div class="products-grid" id="products-grid"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ABOUT TAB -->
+    <section class="tab-section info-page hidden" id="tab-about">
+        <div class="info-container">
+            <h2 class="editorial-heading" data-i18n="about_heading">ПРО МАГАЗИН PC GEAR</h2>
+            <p class="info-lead" data-i18n="about_lead">PC Gear Store — спеціалізований магазин ігрової периферії та аксесуарів для кіберспорту, стримінгу та щоденної роботи за ПК.</p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="info-num">01</span>
+                    <h3 data-i18n="about_c1_title">Офіційна гарантія</h3>
+                    <p data-i18n="about_c1_text">На всю продукцію діє повна гарантійна підтримка 24 місяці з швидкою заміною у разі заводського дефекту.</p>
+                </div>
+                <div class="info-card">
+                    <span class="info-num">02</span>
+                    <h3 data-i18n="about_c2_title">Перевірена якість</h3>
+                    <p data-i18n="about_c2_text">Сенсори PixArt, механічні свічі з ресурсом 80 млн натискань та акустичні системи формату 7.1.</p>
+                </div>
+                <div class="info-card">
+                    <span class="info-num">03</span>
+                    <h3 data-i18n="about_c3_title">Швидка доставка</h3>
+                    <p data-i18n="about_c3_text">Відправка замовлень по всій Україні в день оформлення. Безкоштовна доставка при сумі від 3 000 UAH.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPORT TAB -->
+    <section class="tab-section info-page hidden" id="tab-support">
+        <div class="info-container">
+            <h2 class="editorial-heading" data-i18n="support_heading">ПІДТРИМКА ТА ГАРАНТІЯ</h2>
+            <div class="support-layout">
+                <div class="info-card">
+                    <h3 data-i18n="support_c1_title">Сервісний центр</h3>
+                    <p data-i18n="support_c1_hours">Графік роботи: Пн–Пт з 09:00 до 19:00</p>
+                    <p><span data-i18n="support_c1_hotline">Гаряча лінія:</span> <strong>+38 (095) 347-72-57</strong></p>
+                    <p data-i18n="support_c1_note">Для звернення за гарантією достатньо номера замовлення або чеку покупки.</p>
+                </div>
+                <div class="info-card">
+                    <h3 data-i18n="support_c2_title">Задати питання</h3>
+                    <div class="support-form">
+                        <input type="text" id="support-name" class="cropp-input" data-i18n-placeholder="name_placeholder" placeholder="Ваше ім'я">
+                        <input type="text" id="support-contact" class="cropp-input" data-i18n-placeholder="support_contact_ph" placeholder="Телефон або Telegram">
+                        <textarea id="support-msg" class="cropp-input support-textarea" data-i18n-placeholder="support_msg_ph" placeholder="Опишіть ваше питання..."></textarea>
+                        <button type="button" id="support-send-btn" class="btn-cropp-primary" data-i18n="support_send">НАДІСЛАТИ ЗАПИТ</button>
+                        <div class="order-success hidden" id="support-success"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOFTWARE TAB -->
+    <section class="tab-section info-page hidden" id="tab-software">
+        <div class="info-container">
+            <h2 class="editorial-heading" data-i18n="soft_heading">ФІРМОВИЙ СОФТ ТА ДРАЙВЕРИ</h2>
+            <p class="info-lead" data-i18n="soft_lead">Завантажуйте утиліти для налаштування DPI, макросів, еквалайзера та RGB-підсвічування.</p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="info-num">v2.4</span>
+                    <h3>Stellar Pro Software</h3>
+                    <p data-i18n="soft_c1_text">Налаштування частоти опитування 1000 Гц, профілів DPI та перепризначення кнопок миші.</p>
+                    <button type="button" class="btn-cropp-primary soft-btn" data-soft="Stellar Pro Software v2.4" data-i18n="soft_dl1">ЗАВАНТАЖИТИ (18 МБ)</button>
+                </div>
+                <div class="info-card">
+                    <span class="info-num">v1.9</span>
+                    <h3>Mech Pro TKL Hub</h3>
+                    <p data-i18n="soft_c2_text">Редактор RGB-ефектів, запис макросів та оновлення прошивки клавіатури.</p>
+                    <button type="button" class="btn-cropp-primary soft-btn" data-soft="Mech Pro TKL Hub v1.9" data-i18n="soft_dl2">ЗАВАНТАЖИТИ (24 МБ)</button>
+                </div>
+                <div class="info-card">
+                    <span class="info-num">7.1</span>
+                    <h3>HyperSound Audio Center</h3>
+                    <p data-i18n="soft_c3_text">10-смуговий еквалайзер, віртуальний об'ємний звук 7.1 та шумозаглушення мікрофона.</p>
+                    <button type="button" class="btn-cropp-primary soft-btn" data-soft="HyperSound 7.1 Audio Center" data-i18n="soft_dl3">ЗАВАНТАЖИТИ (31 МБ)</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACKDROP -->
+    <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+
+    <!-- CART DRAWER -->
+    <aside class="cropp-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h2 data-i18n="cart_title">КОШИК</h2>
+            <div class="drawer-header-actions">
+                <button type="button" id="clear-cart-btn" class="btn-text-muted hidden" data-i18n="cart_clear">Очистити</button>
+                <button type="button" class="drawer-close" data-close-drawer>&times;</button>
+            </div>
+        </div>
+
+        <div class="delivery-info">
+            <div id="delivery-text">До безкоштовної доставки: <strong>3 000 UAH</strong></div>
+            <div class="delivery-progress">
+                <div class="delivery-progress__bar" id="delivery-bar"></div>
+            </div>
+        </div>
+
+        <div class="drawer-body">
+            <div class="cart-empty" data-cart-empty data-i18n="cart_empty">Кошик порожній</div>
+            <div class="cart-wrapper"></div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="promo-box hidden" id="promo-box">
+                <div class="promo-row">
+                    <input type="text" id="promo-input" class="cropp-input promo-input" data-i18n-placeholder="promo_placeholder" placeholder="Промокод (GEAR10)">
+                    <button type="button" id="promo-btn" class="promo-btn">OK</button>
+                </div>
+                <div class="promo-status hidden" id="promo-status"></div>
             </div>
 
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all" type="button">Усі товари</button>
-                <button class="filter-btn" data-filter="mouse" type="button">Мишки</button>
-                <button class="filter-btn" data-filter="keyboard" type="button">Клавіатури</button>
-                <button class="filter-btn" data-filter="headset" type="button">Гарнітури</button>
-                <button class="filter-btn" data-filter="pad" type="button">Аксесуари</button>
+            <div class="discount-row hidden" id="discount-row">
+                <span data-i18n="discount_label">Знижка за промокодом:</span>
+                <strong id="discount-amount">-0 UAH</strong>
             </div>
 
-            <div class="products-grid" id="products-grid">
-
-                <!-- Товар 1 -->
-                <div class="card" data-id="01" data-category="mouse" data-order="1">
-                    <span class="badge badge--hit">Хіт продажів</span>
-                    <div class="card__img" data-modal-open>
-                        <img class="product-img" src="mouse.jpg" alt="Ігрова мишка HATOR Stellar">
-                    </div>
-                    <h3 class="card__title" data-modal-open>Ігрова мишка HATOR Stellar</h3>
-                    <p class="card__desc">Ультралегкий корпус, сенсор PixArt, 16000 DPI</p>
-                    <div class="details-wrapper">
-                        <div class="items counter-wrapper">
-                            <div class="items__control" data-action="minus">-</div>
-                            <div class="items__current" data-counter>1</div>
-                            <div class="items__control" data-action="plus">+</div>
-                        </div>
-                        <div class="price-box">
-                            <span class="old-price">1 499 грн</span>
-                            <div class="price">1 299 грн</div>
-                        </div>
-                    </div>
-                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
-                </div>
-
-                <!-- Товар 2 -->
-                <div class="card" data-id="02" data-category="keyboard" data-order="2">
-                    <span class="badge badge--sale">-15%</span>
-                    <div class="card__img" data-modal-open>
-                        <img class="product-img" src="keyboard.jpg" alt="Клавіатура Mech Pro TKL">
-                    </div>
-                    <h3 class="card__title" data-modal-open>Клавіатура Mech Pro TKL</h3>
-                    <p class="card__desc">Механічна, лінійні свічі, налаштування RGB</p>
-                    <div class="details-wrapper">
-                        <div class="items counter-wrapper">
-                            <div class="items__control" data-action="minus">-</div>
-                            <div class="items__current" data-counter>1</div>
-                            <div class="items__control" data-action="plus">+</div>
-                        </div>
-                        <div class="price-box">
-                            <span class="old-price">2 890 грн</span>
-                            <div class="price">2 450 грн</div>
-                        </div>
-                    </div>
-                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
-                </div>
-
-                <!-- Товар 3 -->
-                <div class="card" data-id="03" data-category="headset" data-order="3">
-                    <span class="badge badge--new">Новинка</span>
-                    <div class="card__img" data-modal-open>
-                        <img class="product-img" src="headset.jpg" alt="Гарнітура HyperSound 7.1">
-                    </div>
-                    <h3 class="card__title" data-modal-open>Гарнітура HyperSound 7.1</h3>
-                    <p class="card__desc">Об'ємний звук 7.1, знімний мікрофон із шумозаглушенням</p>
-                    <div class="details-wrapper">
-                        <div class="items counter-wrapper">
-                            <div class="items__control" data-action="minus">-</div>
-                            <div class="items__current" data-counter>1</div>
-                            <div class="items__control" data-action="plus">+</div>
-                        </div>
-                        <div class="price-box">
-                            <div class="price">1 890 грн</div>
-                        </div>
-                    </div>
-                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
-                </div>
-
-                <!-- Товар 4 -->
-                <div class="card" data-id="04" data-category="pad" data-order="4">
-                    <div class="card__img" data-modal-open>
-                        <img class="product-img" src="mousepad.jpg" alt="Килимок Control XL">
-                    </div>
-                    <h3 class="card__title" data-modal-open>Килимок Control XL</h3>
-                    <p class="card__desc">Формат XL, точна фіксація на столі, прошиті краї</p>
-                    <div class="details-wrapper">
-                        <div class="items counter-wrapper">
-                            <div class="items__control" data-action="minus">-</div>
-                            <div class="items__current" data-counter>1</div>
-                            <div class="items__control" data-action="plus">+</div>
-                        </div>
-                        <div class="price-box">
-                            <div class="price">499 грн</div>
-                        </div>
-                    </div>
-                    <button class="btn-cart" data-cart type="button">+ у кошик</button>
-                </div>
-
+            <div class="cart-total">
+                <span data-i18n="total_label">ДО СПЛАТИ:</span>
+                <strong class="total-price">0 UAH</strong>
             </div>
-        </section>
 
-        <!-- Стовпчик: КОШИК -->
-        <aside class="cart-column">
-            <div class="cart-box">
-                <div class="cart-header">
-                    <h2>Кошик</h2>
-                    <button type="button" id="clear-cart-btn" class="btn-clear hidden">Очистити</button>
-                </div>
-
-                <div class="delivery-info">
-                    <div id="delivery-text">До безкоштовної доставки: <strong>3 000 грн</strong></div>
-                    <div class="delivery-progress">
-                        <div class="delivery-progress__bar" id="delivery-bar"></div>
-                    </div>
-                </div>
-
-                <div class="cart-empty" data-cart-empty>Кошик порожній</div>
-                <div class="cart-wrapper"></div>
-
-                <!-- Блок промокоду -->
-                <div class="promo-box hidden" id="promo-box">
-                    <div class="promo-row">
-                        <input type="text" id="promo-input" class="promo-input" placeholder="Промокод (GEAR10)">
-                        <button type="button" id="promo-btn" class="promo-btn">ОК</button>
-                    </div>
-                    <div class="promo-status hidden" id="promo-status"></div>
-                </div>
-
-                <div class="discount-row hidden" id="discount-row">
-                    <span>Знижка за промокодом:</span>
-                    <strong id="discount-amount">-0 грн</strong>
-                </div>
-
-                <div class="cart-total">
-                    <span>До сплати:</span>
-                    <strong class="total-price">0 грн</strong>
-                </div>
-
-                <!-- Форма швидкого замовлення -->
-                <div class="checkout-block hidden" id="checkout-block">
-                    <input type="text" id="client-name" class="checkout-input" placeholder="Ваше ім'я">
-                    <input type="tel" id="client-phone" class="checkout-input" placeholder="+38 (0__) ___-__-__">
-                    <button type="button" id="order-btn" class="btn-order">Оформити замовлення</button>
-                </div>
-
-                <div class="order-success hidden" id="order-success"></div>
+            <div class="checkout-block hidden" id="checkout-block">
+                <input type="text" id="client-name" class="cropp-input" data-i18n-placeholder="name_placeholder" placeholder="Ваше ім'я">
+                <input type="tel" id="client-phone" class="cropp-input" placeholder="+38 (0__) ___-__-__">
+                <button type="button" id="order-btn" class="btn-cropp-primary full-width" data-i18n="order_btn">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
             </div>
-        </aside>
-    </main>
 
-    <!-- Модальне вікно характеристик -->
+            <div class="order-success hidden" id="order-success"></div>
+        </div>
+    </aside>
+
+    <!-- WISHLIST DRAWER -->
+    <aside class="cropp-drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h2 data-i18n="header_wishlist">ОБРАНЕ</h2>
+            <button type="button" class="drawer-close" data-close-drawer>&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div class="cart-empty" id="wishlist-empty" data-i18n="wishlist_empty">Список обраного порожній</div>
+            <div class="wishlist-wrapper" id="wishlist-wrapper"></div>
+        </div>
+    </aside>
+
+    <!-- ACCOUNT DRAWER -->
+    <aside class="cropp-drawer" id="account-drawer">
+        <div class="drawer-header">
+            <h2 data-i18n="header_account">АКАУНТ</h2>
+            <button type="button" class="drawer-close" data-close-drawer>&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div class="account-box" id="account-box">
+                <p class="account-desc" data-i18n="acc_desc">Увійдіть у профіль PC GEAR Club, щоб зберігати обрані товари та відстежувати замовлення.</p>
+                <div class="support-form">
+                    <input type="email" id="acc-email" class="cropp-input" placeholder="Email">
+                    <input type="password" id="acc-pass" class="cropp-input" data-i18n-placeholder="acc_pass" placeholder="Пароль">
+                    <button type="button" id="acc-login-btn" class="btn-cropp-primary full-width" data-i18n="acc_login">УВІЙТИ</button>
+                </div>
+                <div class="order-success hidden" id="acc-status"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- PRODUCT QUICK VIEW MODAL -->
     <div class="modal-overlay hidden" id="product-modal">
         <div class="modal-window">
             <button type="button" class="modal-close" id="modal-close">&times;</button>
@@ -198,18 +298,39 @@
                     <p id="modal-desc" class="modal-desc"></p>
                     <ul id="modal-specs" class="modal-specs"></ul>
                     <div class="modal-bottom">
-                        <strong id="modal-price" class="price"></strong>
-                        <button type="button" id="modal-add-btn" class="btn-cart modal-btn">+ у кошик</button>
+                        <div class="modal-price-wrap">
+                            <span id="modal-old-price" class="old-price hidden"></span>
+                            <strong id="modal-price" class="price"></strong>
+                        </div>
+                        <div class="modal-actions">
+                            <div class="items counter-wrapper">
+                                <div class="items__control" data-action="minus">-</div>
+                                <div class="items__current" data-counter>1</div>
+                                <div class="items__control" data-action="plus">+</div>
+                            </div>
+                            <button type="button" id="modal-add-btn" class="btn-cropp-primary" data-i18n="add_to_cart">+ У КОШИК</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast">Товар додано до кошика</div>
+    <!-- FLOATING SCROLL TO TOP BUTTON -->
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" title="Вгору">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+    <div class="toast" id="toast"></div>
 
     <footer class="footer">
-        <p>Виконав: Царенко Андрій, група 35</p>
+        <div class="footer__inner">
+            <span class="footer-brand">PC GEAR</span>
+            <p data-i18n="footer_text">PC Gear Store // Виконав: Царенко Андрій, група 35</p>
+        </div>
     </footer>
 
     <script src="counter.js"></script>
